@@ -1,0 +1,126 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ultimate Gamer Throwdown — Live Countdown</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{ --fg:#f6f8ff; --muted:#cfe0ff; --accent:#00e5ff; --ink:#05070d; }
+  html,body{margin:0;height:100%;background:#06080f;color:var(--fg);}
+  .wrap{display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:16px;}
+  .poster{position:relative;width:min(980px,95vw);aspect-ratio:3/4;border-radius:22px;overflow:hidden;
+           box-shadow:0 32px 84px rgba(0,0,0,.68), inset 0 0 0 1px rgba(255,255,255,.08);
+           background:
+             radial-gradient(1200px 1200px at 80% -10%, #1c2542 0%, #0b0f17 60%) center/cover no-repeat;
+  }
+  .veil{position:absolute;inset:0;background:
+     radial-gradient(48% 46% at 50% 40%, rgba(0,0,0,.62), transparent 60%),
+     linear-gradient(180deg, rgba(0,0,0,.22), rgba(0,0,0,.36));}
+
+  .content{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:20px;}
+  h1{font:800 clamp(36px,7vw,90px)/.95 'Bebas Neue', system-ui; letter-spacing:.02em; margin:.1em 0 .15em; text-align:center;}
+  .sub{text-align:center;font:700 clamp(12px,2.1vw,18px)/1.3 Inter;color:var(--muted);}
+
+  .countdown{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:4px;}
+  .chip{background:rgba(7,10,18,.82);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);
+        border-radius:14px;padding:10px 14px;min-width:92px;text-align:center;box-shadow:inset 0 0 18px rgba(0,229,255,.16);}
+  .num{font:800 28px/1 Inter;color:var(--accent);}
+  .lbl{font:800 11px/1 Inter;letter-spacing:.18em;text-transform:uppercase;color:#e6efff;margin-top:4px;}
+
+  .card{background:rgba(8,12,20,.84);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);
+        border-radius:14px;padding:16px 18px;max-width:92%;margin:10px auto;box-shadow:0 8px 22px rgba(0,0,0,.35);}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px;}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .caps{text-transform:uppercase;letter-spacing:.12em;font:800 12px/1 Inter;color:#aab7ff;margin:.35em 0 .2em;}
+  p,li{font:600 14px/1.5 Inter;margin:.3em 0;color:#eff5ff}
+  ul{margin:.2em 0 .6em 1.1em;}
+
+  .share{text-align:center;margin-top:6px}
+  .btn{display:inline-block;text-decoration:none;color:#06101a;font:800 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;
+    background:linear-gradient(135deg, var(--accent), #66f3ff);padding:12px 14px;border-radius:12px;box-shadow:0 10px 28px rgba(0,229,255,.28);}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="poster">
+      <div class="veil"></div>
+      <div class="content">
+        <h1>Ultimate Gamer Throwdown — Sunday, Oct 26, 2025</h1>
+        <div class="sub">Location: <strong>25330 Silver Aspen Way, Apt. 124, Stevenson Ranch, CA 91381</strong></div>
+        <div class="sub">RSVP by: <strong>October 22, 2025</strong></div>
+
+        <div class="countdown" aria-live="polite">
+          <div class="chip"><div id="d" class="num">--</div><div class="lbl">Days</div></div>
+          <div class="chip"><div id="h" class="num">--</div><div class="lbl">Hrs</div></div>
+          <div class="chip"><div id="m" class="num">--</div><div class="lbl">Min</div></div>
+          <div class="chip"><div id="s" class="num">--</div><div class="lbl">Sec</div></div>
+        </div>
+
+        <div class="card">
+          <div class="grid">
+            <div class="row">
+              <div>
+                <div class="caps">Games in the Arena</div>
+                <p>Mortal Kombat 🩸 | Tekken 🥋 | Mario Kart 🏎️ | Switch Sports 🎾 | …and more!</p>
+
+                <div class="caps">Tournament Rules</div>
+                <ul>
+                  <li>$20 buy-in = 4 rounds of tournament play</li>
+                  <li>Games chosen by mutual agreement or coin toss 🪙</li>
+                  <li>Payouts decided when 4 players remain:
+                    <ul>
+                      <li>Winner take all 💰</li>
+                      <li>1st / 2nd / 3rd split 🥇🥈🥉</li>
+                      <li>Chop pot option 💥</li>
+                    </ul>
+                  </li>
+                  <li>Side bets welcome! (Keep it friendly & fun 👊)</li>
+                </ul>
+              </div>
+              <div>
+                <div class="caps">BYO Poison Policy</div>
+                <p>Bring your poison of choice — sharing is caring, but all consumption must be before game play!</p>
+
+                <div class="caps">Schedule</div>
+                <ul>
+                  <li>Pre-game vibes: 3:00 PM</li>
+                  <li>Tournament start: 5:00 PM sharp!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="share">
+          <a class="btn" href="#" onclick="navigator.clipboard.writeText(window.location.href); this.textContent='Link copied!'; return false;">Copy Shareable Link</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const target = new Date('2025-10-26T17:00:00-07:00').getTime();
+  const dEl = document.getElementById('d');
+  const hEl = document.getElementById('h');
+  const mEl = document.getElementById('m');
+  const sEl = document.getElementById('s');
+  function tick(){
+    const now = Date.now();
+    let diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000); diff -= d*86400000;
+    const h = Math.floor(diff / 3600000); diff -= h*3600000;
+    const m = Math.floor(diff / 60000); diff -= m*60000;
+    const s = Math.floor(diff / 1000);
+    dEl.textContent = d;
+    hEl.textContent = String(h).padStart(2,'0');
+    mEl.textContent = String(m).padStart(2,'0');
+    sEl.textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
